@@ -4,6 +4,9 @@ PROJ_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 EXT_NAME=whisper
 EXT_CONFIG=${PROJ_DIR}extension_config.cmake
 
+# DuckDB needs an explicit version to stamp release-compatible extension binaries.
+OVERRIDE_GIT_DESCRIBE ?= $(shell git -C "$(DUCKDB_SRCDIR)" describe --tags --exact-match --match 'v[0-9]*' HEAD 2>/dev/null)
+
 # Use the same release triplets locally and in CI. The Linux triplets keep the
 # ALSA backend dynamically loaded while embedding FFmpeg and SDL2 themselves.
 ifeq ($(shell uname -s),Darwin)

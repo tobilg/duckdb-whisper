@@ -23,7 +23,7 @@ time). SDL2 video, rendering, joystick, haptic, and sensor support are disabled.
 
 ### Community Extension (Recommended)
 
-Version 0.7.0 and later require DuckDB v2.0.0 or newer. DuckDB v1.5.x uses version 0.6.0 of this extension.
+Whisper v0.7.2 targets DuckDB v2.0.1. For DuckDB v2.0.0, use extension v0.7.1. DuckDB v1.5.x uses extension v0.6.0.
 
 ```sql
 INSTALL whisper FROM community;

@@ -6,7 +6,7 @@ set(TARGET_NAME whisper)
 set(EXTENSION_NAME ${TARGET_NAME}_extension)
 set(LOADABLE_EXTENSION_NAME ${TARGET_NAME}_loadable_extension)
 
-project(${TARGET_NAME} VERSION 0.7.1)
+project(${TARGET_NAME} VERSION 0.7.2)
 
 # Option to enable/disable audio recording (requires SDL2)
 option(WHISPER_ENABLE_RECORDING "Enable audio recording via SDL2" ON)
@@ -102,6 +102,9 @@ if(WHISPER_ENABLE_VOICE_QUERY)
 endif()
 
 # Configure whisper.cpp build options
+set(WHISPER_BUILD_IS_DEV
+    OFF
+    CACHE BOOL "Build the pinned whisper.cpp release" FORCE)
 set(WHISPER_BUILD_TESTS
     OFF
     CACHE BOOL "" FORCE)
